@@ -19,14 +19,14 @@ public class ExamMarksSystem {
         subjectNames = new String[numSubjects];
         marks = new int[numStudents][numSubjects];
 
-        // Enter subject names
+        
         System.out.println("\n--- Enter Subject Names ---");
         for (int j = 0; j < numSubjects; j++) {
             System.out.print("Enter subject " + (j + 1) + " name: ");
             subjectNames[j] = sc.nextLine();
         }
 
-        // Enter student names and marks
+        
         System.out.println("\n--- Enter Student Details ---");
         for (int i = 0; i < numStudents; i++) {
             System.out.print("\nEnter student " + (i + 1) + " name: ");
@@ -38,7 +38,7 @@ public class ExamMarksSystem {
             sc.nextLine();
         }
 
-        // Menu
+        
         int choice;
         do {
             System.out.println("\n========== MENU ==========");
@@ -65,7 +65,7 @@ public class ExamMarksSystem {
         } while (choice != 6);
     }
 
-    // ===================== 1. Display All =====================
+    
     static void displayAll() {
         System.out.println("\n========== ALL STUDENT DATA ==========");
         System.out.printf("%-20s", "Student");
@@ -82,7 +82,7 @@ public class ExamMarksSystem {
         }
     }
 
-    // ===================== 2. Sort Marks (Selection Sort) =====================
+    
     static void sortMarks() {
         System.out.print("\nEnter student name to sort marks: ");
         String name = sc.nextLine();
@@ -92,22 +92,22 @@ public class ExamMarksSystem {
             return;
         }
 
-        // Copy marks for display
+        
         int[] arr = marks[idx].clone();
         String[] subs = subjectNames.clone();
 
-        // Selection Sort on marks (also track subject names accordingly)
+        
         for (int i = 0; i < arr.length - 1; i++) {
             int minIdx = i;
             for (int j = i + 1; j < arr.length; j++) {
                 if (arr[j] < arr[minIdx])
                     minIdx = j;
             }
-            // Swap marks
+            
             int temp = arr[minIdx];
             arr[minIdx] = arr[i];
             arr[i] = temp;
-            // Swap subject names accordingly
+            
             String tmpSub = subs[minIdx];
             subs[minIdx] = subs[i];
             subs[i] = tmpSub;
@@ -120,7 +120,7 @@ public class ExamMarksSystem {
             System.out.printf("%-15s %-10d%n", subs[i], arr[i]);
     }
 
-    // ===================== 3. Search a Mark (Binary Search after sort) =====================
+    
     static void searchMark() {
         System.out.print("\nEnter student name to search: ");
         String name = sc.nextLine();
@@ -134,7 +134,7 @@ public class ExamMarksSystem {
         int target = sc.nextInt();
         sc.nextLine();
 
-        // Sort copy for binary search
+        
         int[] arr = marks[idx].clone();
         selectionSort(arr);
 
@@ -145,7 +145,7 @@ public class ExamMarksSystem {
             System.out.println("Mark " + target + " NOT FOUND for student " + studentNames[idx]);
     }
 
-    // ===================== 4. Marks Above 90 =====================
+    
     static void marksAbove90() {
         System.out.println("\n========== MARKS ABOVE 90 ==========");
         boolean found = false;
@@ -162,7 +162,7 @@ public class ExamMarksSystem {
         if (!found) System.out.println("No marks above 90 found.");
     }
 
-    // ===================== 5. Marks Below 25 =====================
+    
     static void marksBelow25() {
         System.out.println("\n========== MARKS BELOW 25 ==========");
         boolean found = false;
@@ -179,7 +179,6 @@ public class ExamMarksSystem {
         if (!found) System.out.println("No marks below 25 found.");
     }
 
-    // ===================== Helper: Find Student Index =====================
     static int findStudent(String name) {
         for (int i = 0; i < numStudents; i++)
             if (studentNames[i].equalsIgnoreCase(name))
@@ -187,7 +186,7 @@ public class ExamMarksSystem {
         return -1;
     }
 
-    // ===================== Helper: Selection Sort =====================
+    
     static void selectionSort(int[] arr) {
         for (int i = 0; i < arr.length - 1; i++) {
             int minIdx = i;
@@ -200,7 +199,7 @@ public class ExamMarksSystem {
         }
     }
 
-    // ===================== Helper: Binary Search =====================
+    
     static int binarySearch(int[] arr, int target) {
         int low = 0, high = arr.length - 1;
         while (low <= high) {
